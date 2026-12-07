@@ -1,0 +1,14 @@
+neural_data/
+__pycache__/
+*.py[cod]
+.venv/
+.venv-monkey-occlusion/
+.DS_Store
+results/
+figures/
+output/
+occlusion_dataset/
+dnn_datasets/
+model_checkpoints/
+model_checkpoints_debug/
+HelveticaNeue.ttc
