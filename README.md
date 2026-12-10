@@ -28,36 +28,30 @@ Figures use Helvetica Neue when it is installed (as on macOS) or when a copy of
 `HelveticaNeue.ttc` is placed in the repository root; otherwise they fall back to
 Helvetica, Arial, or DejaVu Sans. The font is not included in this repository.
 
-## Download data and models
+## Data and models
 
-Download the data and models below and place them in the repository root
+Place the required local data and model files in the repository root
 before running the analyses.
 
 ### Neural recordings and experimental stimuli
 
-Download `neural_data.zip` from Zenodo:
-[10.5281/zenodo.24947052](https://doi.org/10.5281/zenodo.24947052).
-Extract it in the repository root:
+The neural data will be made available upon publication in a journal.
 
-```bash
-unzip /path/to/neural_data.zip -d .
-```
-
-The extracted `neural_data/` folder should sit directly in the repository root,
+The `neural_data/` folder should sit directly in the repository root,
 with `spike_data/`, `behavioral_timestamps/`, `metadata/`, and `stimuli/` inside
 it, as shown below. Avoid an extra `neural_data/neural_data/` level.
 
 ### Recurrent model checkpoints and model training dataset
 
-Download the checkpoints and training dataset from
+Model checkpoints are available from
 [wenx-guo/occlusion-recurrent-models on Hugging Face](https://huggingface.co/wenx-guo/occlusion-recurrent-models).
-Arrange the downloaded files in two separate locations:
+Arrange the local checkpoints and training dataset in two separate locations:
 
 - Place the selected `.ckpt` files directly in `model_checkpoints/`, with exactly
   one checkpoint per variant. Preserve the filenames
   `<variant>_epoch=<epoch>-val_top5_both=<score>.ckpt`, including any optional
   `-lr=<learning_rate>` suffix.
-- Extract the synthetic occlusion dataset into
+- Place the synthetic occlusion dataset in
   `dnn_datasets/occlusion_dataset/`. This directory must contain `metadata.csv`,
   `categories.json`, and the images at the relative paths recorded in
   `metadata.csv`. Preserve the original train/validation/test splits.
@@ -76,7 +70,7 @@ dnn_datasets/
 
 These directories belong in the repository root, rather than inside an extra
 `occlusion-recurrent-models/` directory. Model-neural RSA finds
-`model_checkpoints/` automatically. For the downloaded dataset, pass
+`model_checkpoints/` automatically. For the local dataset, pass
 `--dataset_dir dnn_datasets/occlusion_dataset` to `dnn.train_model`,
 `--dataset-dir dnn_datasets/occlusion_dataset` to `dnn.compute_test_metric`, and
 `--dataset-root dnn_datasets/occlusion_dataset` to
@@ -94,8 +88,7 @@ Gaussian smoothing (σ = 25 ms) converts spike timestamps into firing-rate
 estimates for the population analyses, retaining spikes from −200 ms up to each
 trial's reward signal. Rates are sampled from −200 to 450 ms.
 
-After extracting the Zenodo download, the neural inputs have this layout
-before preprocessing:
+The neural inputs have this layout before preprocessing:
 
 ```text
 neural_data/
