@@ -28,24 +28,19 @@ Figures use Helvetica Neue when it is installed (as on macOS) or when a copy of
 `HelveticaNeue.ttc` is placed in the repository root; otherwise they fall back to
 Helvetica, Arial, or DejaVu Sans. The font is not included in this repository.
 
-## Download data and models
+## Data and models
 
-Download the data and models below and place them in the repository root
-before running the analyses.
+The analyses use local data and model files arranged as described below.
 
 ### Neural recordings and experimental stimuli
 
-Download `neural_data.zip` from Zenodo:
-[10.5281/zenodo.24947052](https://doi.org/10.5281/zenodo.24947052).
-Extract it in the repository root:
+The neural data will be made available upon publication in a journal. The Zenodo 
+record is currently an unpublished draft accessible to editors and reviewers through
+a private link provided to the journal. The neural analyses require these data and
+cannot currently be reproduced from this repository alone.
 
-```bash
-unzip /path/to/neural_data.zip -d .
-```
-
-The extracted `neural_data/` folder should sit directly in the repository root,
-with `spike_data/`, `behavioral_timestamps/`, `metadata/`, and `stimuli/` inside
-it, as shown below. Avoid an extra `neural_data/neural_data/` level.
+Once available, place the neural_data/ folder directly in the repository root, using 
+the directory structure described below.
 
 ### Recurrent model checkpoints and model training dataset
 
@@ -94,8 +89,7 @@ Gaussian smoothing (σ = 25 ms) converts spike timestamps into firing-rate
 estimates for the population analyses, retaining spikes from −200 ms up to each
 trial's reward signal. Rates are sampled from −200 to 450 ms.
 
-After extracting the Zenodo download, the neural inputs have this layout
-before preprocessing:
+Expected neural input layout before preprocessing:
 
 ```text
 neural_data/
